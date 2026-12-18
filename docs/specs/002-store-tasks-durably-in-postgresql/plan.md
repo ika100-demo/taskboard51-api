@@ -24,6 +24,7 @@ tasks:
     covers: [AC-002.1, AC-002.3, AC-002.4]
     parallel_safe: true
     depends_on: [t1]
+    done: true
   - id: t3
     title: Store tasks in PostgreSQL and answer 503 on outage
     files: [src/taskboard51_api/tasks/store.py, src/taskboard51_api/tasks/__init__.py, src/taskboard51_api/tasks/router.py, src/taskboard51_api/main.py, tests/conftest.py, tests/test_task_store.py]
