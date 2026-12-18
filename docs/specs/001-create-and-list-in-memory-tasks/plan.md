@@ -10,12 +10,14 @@ tasks:
     covers: [AC-001.1, AC-001.2, AC-001.3, AC-001.4, AC-001.5, AC-001.6]
     parallel_safe: true
     depends_on: []
+    done: true
   - id: t2
     title: Expose POST /tasks and GET /tasks
     files: [src/taskboard51_api/tasks/router.py, src/taskboard51_api/tasks/__init__.py, src/taskboard51_api/main.py, tests/conftest.py]
     covers: [AC-001.1, AC-001.2, AC-001.3, AC-001.4, AC-001.5, AC-001.6]
     parallel_safe: true
     depends_on: [t1]
+    done: true
 ---
 
 # Plan — 001 Create and list in-memory tasks
