@@ -10,6 +10,7 @@ tasks:
     covers: []
     parallel_safe: true
     depends_on: []
+    done: true
   - id: t4
     title: Document the database env vars and supersede the spec 001 non-goal
     files: [docs/env-vars.md, docs/specs/001-create-and-list-in-memory-tasks/spec.md]
