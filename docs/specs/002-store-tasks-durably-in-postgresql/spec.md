@@ -1,7 +1,7 @@
 ---
 spec_id: 002-store-tasks-durably-in-postgresql
 title: Store tasks durably in PostgreSQL
-status: building
+status: done
 priority: P1
 shape: service-python
 parent: ika100-demo/taskboard51-gitops:001-persistent-tasks-and-web-task-board
@@ -159,3 +159,4 @@ Tests need a real PostgreSQL (e.g. testcontainers or a devbox service); the 503 
 - 2026-12-18 created from the system plan, with its criteria (spec 147)
 - 2026-12-18 approved
 - 2026-12-18 building
+- 2026-12-18 done
