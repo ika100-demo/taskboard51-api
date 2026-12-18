@@ -2,7 +2,6 @@
 
 from __future__ import annotations
 
-import importlib
 import os
 from collections.abc import Callable, Iterator
 from typing import Any
@@ -11,18 +10,6 @@ import pytest
 from fastapi.testclient import TestClient
 
 from taskboard51_api.main import app
-
-
-@pytest.fixture(autouse=True)
-def _empty_task_store() -> None:
-    """Start every test with an empty task list (module is built by spec 001)."""
-    try:
-        store = importlib.import_module("taskboard51_api.tasks.store")
-    except ModuleNotFoundError as exc:
-        if exc.name not in {"taskboard51_api.tasks", "taskboard51_api.tasks.store"}:
-            raise
-        return
-    store.get_task_store().clear()
 
 
 @pytest.fixture(scope="session")
@@ -38,7 +25,7 @@ def postgres_url() -> Iterator[str]:
         yield container.get_connection_url()
 
 
-@pytest.fixture()
+@pytest.fixture(autouse=True)
 def _database(postgres_url: str, monkeypatch: pytest.MonkeyPatch) -> str:
     """Point DATABASE_URL at the test database, schema ensured, `tasks` empty."""
     from taskboard51_api.db import Database
