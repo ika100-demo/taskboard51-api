@@ -23,7 +23,7 @@ As a taskboard client, I want to list all tasks, so that I can show what has bee
 - **AC-001.1** Given a running service, when a client sends `POST /tasks` with the JSON body `{"title": "Write report", "due_date": "2027-01-15"}`, then the response is `201` with a JSON object holding a non-empty string `id`, `title` `"Write report"` and `due_date` `"2027-01-15"`. (smoke)
 - **AC-001.2** Given a running service, when a client sends `POST /tasks` with only `{"title": "Call Anna"}`, then the response is `201` with `title` `"Call Anna"` and `due_date` `null`, and its `id` differs from the id of every task created before.
 - **AC-001.3** Given tasks "A", "B" and "C" were created in that order, when a client sends `GET /tasks`, then the response is `200` with a JSON array of exactly those three objects, in creation order, each with the same `id`, `title` and `due_date` that its create response returned. (smoke)
-- **AC-001.4** Given no task was created since the service started, when a client sends `GET /tasks`, then the response is `200` with an empty JSON array `[]`.
+- ~~**AC-001.4**~~ superseded by AC-002.5 on 2026-12-18: Given no task was created since the service started, when a client sends `GET /tasks`, then the response is `200` with an empty JSON array `[]`.
 - **AC-001.5** Given a running service, when a client sends `POST /tasks` with the `title` missing, not a string, empty, only whitespace, or longer than 200 characters after trimming, then the response is `422` naming the field `title`, and a following `GET /tasks` lists no new task.
 - **AC-001.6** Given a running service, when a client sends `POST /tasks` with a `due_date` that is not a calendar date in the form `YYYY-MM-DD` (for example `"15.01.2027"`, `"2027-02-30"` or `42`), then the response is `422` naming the field `due_date`, and a following `GET /tasks` lists no new task.
 
@@ -60,3 +60,4 @@ As a taskboard client, I want to list all tasks, so that I can show what has bee
 - 2026-12-18 approved
 - 2026-12-18 building
 - 2026-12-18 done
+- 2026-12-18 AC-001.4 superseded by AC-002.5
