@@ -24,19 +24,24 @@ def test_create_task_with_due_date(client: TestClient) -> None:  # AC-001.1
 
 
 def test_create_task_without_due_date_has_unique_id(client: TestClient) -> None:  # AC-001.2
-    first = client.post("/tasks", json={"title": "Before"})
-    assert first.status_code == 201
+    for title in ("Earlier 1", "Earlier 2", "Earlier 3"):
+        assert client.post("/tasks", json={"title": title}).status_code == 201
     response = client.post("/tasks", json={"title": "Call Anna"})
     assert response.status_code == 201
     body = response.json()
     assert body["title"] == "Call Anna"
     assert body["due_date"] is None
     assert body["id"]
-    assert body["id"] != first.json()["id"]
+    listed = client.get("/tasks").json()
+    ids = [t["id"] for t in listed]
+    assert len(ids) == 4
+    assert len(set(ids)) == 4
+    assert body["id"] in ids
 
 
 def test_list_returns_tasks_in_creation_order(client: TestClient) -> None:  # AC-001.3
-    created = [client.post("/tasks", json={"title": title}).json() for title in ("A", "B", "C")]
+    titles = ("C", "A", "B")
+    created = [client.post("/tasks", json={"title": title}).json() for title in titles]
     response = client.get("/tasks")
     assert response.status_code == 200
     listed = response.json()
@@ -45,7 +50,7 @@ def test_list_returns_tasks_in_creation_order(client: TestClient) -> None:  # AC
         assert got["id"] == want["id"]
         assert got["title"] == want["title"]
         assert got["due_date"] == want["due_date"]
-    assert [t["title"] for t in listed] == ["A", "B", "C"]
+    assert [t["title"] for t in listed] == list(titles)
 
 
 def test_list_is_empty_initially(client: TestClient) -> None:  # AC-001.4

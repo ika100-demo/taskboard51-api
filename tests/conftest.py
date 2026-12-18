@@ -16,7 +16,7 @@ def _empty_task_store() -> None:
     try:
         store = importlib.import_module("taskboard51_api.tasks.store")
     except ModuleNotFoundError as exc:
-        if not (exc.name or "").startswith("taskboard51_api.tasks"):
+        if exc.name not in {"taskboard51_api.tasks", "taskboard51_api.tasks.store"}:
             raise
         return
     store.get_task_store().clear()

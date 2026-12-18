@@ -30,7 +30,7 @@ def test_smoke_ac_001_1_create_task(smoke_base_url: str) -> None:  # AC-001.1
 def test_smoke_ac_001_3_list_in_creation_order(smoke_base_url: str) -> None:  # AC-001.3
     run = uuid.uuid4()
     created = []
-    for name in ("A", "B", "C"):
+    for name in ("c", "a", "b"):
         response = httpx.post(
             smoke_base_url + "/tasks", json={"title": f"smoke-{run}-{name}"}, timeout=10
         )
