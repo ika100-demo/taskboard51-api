@@ -29,7 +29,7 @@ As a taskboard client, I want to list all tasks, so that I can show what has bee
 
 ## Non-goals
 
-- Durable storage: tasks are lost when the service restarts, and each replica holds its own tasks.
+- ~~Durable storage: tasks are lost when the service restarts, and each replica holds its own tasks.~~ superseded by spec 002 on 2026-12-18
 - Reading a single task, changing, completing or deleting tasks.
 - Filtering, sorting options and paging of the list.
 - Authentication, users or per-user task lists: every caller that reaches the service may create and list all tasks, in every environment.
@@ -61,3 +61,4 @@ As a taskboard client, I want to list all tasks, so that I can show what has bee
 - 2026-12-18 building
 - 2026-12-18 done
 - 2026-12-18 AC-001.4 superseded by AC-002.5
+- 2026-12-18 non-goal "Durable storage" superseded by spec 002

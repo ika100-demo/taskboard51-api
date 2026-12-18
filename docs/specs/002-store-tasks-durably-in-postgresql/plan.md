@@ -17,6 +17,7 @@ tasks:
     covers: []
     parallel_safe: true
     depends_on: []
+    done: true
   - id: t2
     title: Add the Database module and the PostgreSQL test fixture
     files: [src/taskboard51_api/db.py, tests/test_db.py, tests/conftest.py]
